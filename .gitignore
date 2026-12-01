@@ -7,13 +7,5 @@ __pycache__/
 *.pyc
 *.egg-info/
 .pytest_cache/
-
-
-/.claude/
-/.codex/
-/.cursor/
-/.laoyoutiao/
-
-/.reasonix/
-
-my-note/noteall/references/config.local.yaml
+.venv/
+venv/

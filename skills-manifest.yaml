@@ -1,307 +1,331 @@
 schema_version: 1
-repository_version: 3.0.0
+repository_version: 4.0.0
 skills:
-  - name: 0-claude
-    path: 0-claude
-    category: extension
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: 0-dialectic
-    path: 0-dialectic
-    category: extension
-    version: 3.0.0
-    status: stable
-    invocation: user
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: 0-neat-freak
-    path: 0-neat-freak
-    category: extension
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: 1-plan
-    path: 1-plan
-    category: main-flow
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: [vocabulary/grill-me, vocabulary/domain-modeling, vocabulary/prototype, vocabulary/to-spec, vocabulary/to-tickets]
-  - name: 2-implement
-    path: 2-implement
-    category: main-flow
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: [vocabulary/tdd]
-  - name: 3-review
-    path: 3-review
-    category: main-flow
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: [vocabulary/code-review]
-  - name: 4-debug
-    path: 4-debug
-    category: main-flow
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: [vocabulary/tdd, vocabulary/diagnosing-bugs]
-  - name: 5-git
-    path: 5-git
-    category: main-flow
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: 6-sum
-    path: 6-sum
-    category: main-flow
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: writing-for-agents
-    path: writing-for-agents
-    category: standalone
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: wizard
-    path: wizard
-    category: standalone
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: vision-skill
-    path: vision-skill
-    category: standalone
-    version: 3.0.0
-    status: stable
-    invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: voice-input
-    path: voice-input
-    category: standalone
-    version: 3.0.0
-    status: stable
-    invocation: user
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
-  - name: vocabulary/grill-me
-    path: vocabulary/grill-me
-    category: vocabulary
-    version: 3.0.0
-    status: stable
-    invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: [vocabulary/grilling]
-  - name: vocabulary/to-spec
-    path: vocabulary/to-spec
-    category: vocabulary
-    version: 3.0.0
-    status: stable
-    invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: []
+  # L0 — 路由与环境
   - name: 0-router
     path: 0-router
     category: router
-    version: 3.0.0
+    version: 4.0.0
     status: stable
     invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: vocabulary/grilling
-    path: vocabulary/grilling
-    category: vocabulary
-    version: 3.0.0
+
+  - name: 0-claude
+    path: 0-claude
+    category: extension
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: vocabulary/tdd
-    path: vocabulary/tdd
-    category: vocabulary
-    version: 3.0.0
+
+  - name: 0-neat-freak
+    path: 0-neat-freak
+    category: extension
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: vocabulary/domain-modeling
-    path: vocabulary/domain-modeling
-    category: vocabulary
-    version: 3.0.0
+
+  # L1 — 功能薄壳
+  - name: 1-plan
+    path: 1-plan
+    category: main-flow
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
+    sync: true
+    dependencies:
+      [
+        core/grill-me,
+        core/grill-with-docs,
+        core/grilling,
+        core/domain-modeling,
+        core/prototype,
+        core/to-spec,
+        core/to-tickets,
+        core/wayfinder,
+        core/handoff,
+      ]
+
+  - name: 2-implement
+    path: 2-implement
+    category: main-flow
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: [core/implement, core/implement-spec, core/tdd, core/codebase-design]
+
+  - name: 3-review
+    path: 3-review
+    category: main-flow
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: [core/code-review, core/improve-codebase-architecture]
+
+  - name: 4-debug
+    path: 4-debug
+    category: main-flow
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: [core/diagnosing-bugs, core/tdd, core/triage, core/retro]
+
+  - name: 5-git
+    path: 5-git
+    category: main-flow
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: [core/pr]
+
+  - name: 6-sum
+    path: 6-sum
+    category: main-flow
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: [core/handoff, core/retro]
+
+  # L2 — mattpocock 原版核心
+  - name: core/code-review
+    path: core/code-review
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
     sync: true
     dependencies: []
-  - name: vocabulary/prototype
-    path: vocabulary/prototype
-    category: vocabulary
-    version: 3.0.0
+
+  - name: core/codebase-design
+    path: core/codebase-design
+    category: core
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: vocabulary/to-tickets
-    path: vocabulary/to-tickets
-    category: vocabulary
-    version: 3.0.0
+
+  - name: core/diagnosing-bugs
+    path: core/diagnosing-bugs
+    category: core
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: vocabulary/codebase-design
-    path: vocabulary/codebase-design
-    category: vocabulary
-    version: 3.0.0
+
+  - name: core/domain-modeling
+    path: core/domain-modeling
+    category: core
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: vocabulary/code-review
-    path: vocabulary/code-review
-    category: vocabulary
-    version: 3.0.0
+
+  - name: core/grill-with-docs
+    path: core/grill-with-docs
+    category: core
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
+    sync: true
+    dependencies: [core/grilling, core/domain-modeling]
+
+  - name: core/implement
+    path: core/implement
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: user
+    sync: true
+    dependencies: [core/tdd, core/code-review]
+
+  - name: core/implement-spec
+    path: core/implement-spec
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: user
+    sync: true
+    dependencies: [core/tdd, core/code-review]
+
+  - name: core/improve-codebase-architecture
+    path: core/improve-codebase-architecture
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: [core/codebase-design]
+
+  - name: core/pr
+    path: core/pr
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
     sync: true
     dependencies: []
-  - name: vocabulary/diagnosing-bugs
-    path: vocabulary/diagnosing-bugs
-    category: vocabulary
-    version: 3.0.0
+
+  - name: core/prototype
+    path: core/prototype
+    category: core
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: my-note/index-keeper
-    path: my-note/index-keeper
-    category: my-note
-    version: 3.0.0
+
+  - name: core/research
+    path: core/research
+    category: core
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: my-note
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: my-note/noteall
-    path: my-note/noteall
-    category: my-note
-    version: 3.0.0
+
+  - name: core/retro
+    path: core/retro
+    category: core
+    version: 4.0.0
     status: stable
     invocation: model
-    layer: my-note
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
-    sync: true
-    dependencies: [my-note/index-keeper, my-note/vault-publisher]
-  - name: my-note/vault-publisher
-    path: my-note/vault-publisher
-    category: my-note
-    version: 3.0.0
-    status: stable
-    invocation: model
-    layer: my-note
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
     dependencies: []
-  - name: vocabulary/plain-chinese
-    path: vocabulary/plain-chinese
-    category: vocabulary
-    version: 3.0.0
+
+  - name: core/setup-matt-pocock-skills
+    path: core/setup-matt-pocock-skills
+    category: core
+    version: 4.0.0
     status: stable
-    invocation: model
-    layer: vocabulary
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
+    invocation: user
     sync: true
     dependencies: []
-  - name: understanding-ladder
-    path: understanding-ladder
-    category: standalone
-    version: 3.0.0
+
+  - name: core/tdd
+    path: core/tdd
+    category: core
+    version: 4.0.0
     status: stable
     invocation: model
-    hosts: [claude, cursor, codex]
-    distribution: synchronized
     sync: true
-    dependencies: [vocabulary/plain-chinese]
+    dependencies: [core/codebase-design]
+
+  - name: core/to-spec
+    path: core/to-spec
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []
+
+  - name: core/to-tickets
+    path: core/to-tickets
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []
+
+  - name: core/triage
+    path: core/triage
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []
+
+  - name: core/wayfinder
+    path: core/wayfinder
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: user
+    sync: true
+    dependencies: []
+
+  - name: core/wizard
+    path: core/wizard
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []
+
+  - name: core/grill-me
+    path: core/grill-me
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: [core/grilling]
+
+  - name: core/grilling
+    path: core/grilling
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []
+
+  - name: core/handoff
+    path: core/handoff
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []
+
+  - name: core/teach
+    path: core/teach
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: user
+    sync: true
+    dependencies: []
+
+  - name: core/to-questionnaire
+    path: core/to-questionnaire
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []
+
+  - name: core/wait-what
+    path: core/wait-what
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []
+
+  - name: core/writing-for-agents
+    path: core/writing-for-agents
+    category: core
+    version: 4.0.0
+    status: stable
+    invocation: model
+    sync: true
+    dependencies: []

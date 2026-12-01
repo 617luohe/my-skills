@@ -1,35 +1,27 @@
 ---
 name: 2-implement
-description: 按 TDD 把 spec 或任务清单实现出来：理解任务、逐垂直切片红-绿-重构、最终合流门禁、交 /3-review 验收后交 /5-git 提交。纯串行编排。
+description: >-
+  按 spec 或 tickets 实现：驱动 TDD，做完可交审查。
+  触发：实现、开干、按任务开发、落地。
 ---
 
-# 2-implement — 实现编排壳
+# 2-implement
 
-输入任务清单（`docs/plans/<feature>/tasks.md`，`/1-plan` 产出）、issue，或 `docs/plans/<feature>/PRD.md`（`/to-spec` 产出；无 tasks 时按 PRD 的 User Stories 与 Implementation Decisions 自切垂直切片），按 `/tdd` 的纪律**串行**实现，自检后交 `/3-review` 验收，验收通过后交 `/5-git` 提交。纪律（红-绿、一次一片、seam 前置）只存在 `/tdd`，本文件只写编排。
+功能层薄壳。
 
-对齐原版 `implement` 的流程：理解 → 按 `/tdd` 在预商定 seam 上实现 → 最终全量套件验证 → `/code-review` 审查 → 提交到当前分支。本体系将「审查」落到 `/3-review`、「提交」落到 `/5-git`（需用户授权），中间不做并行调度，一律在主上下文串行推进。
+## 分流
 
-## 流程
-
-1. **理解任务** — 提取功能切片、验收标准、AFK/HITL 标记、前置依赖与 Write Set。`[HITL]` 任务在首个需决策或不可逆动作前暂停。
-2. **TDD 实现** — 按 `docs/plans/<feature>/tasks.md` 的 DAG 拓扑顺序，每次一片：加载技能 `vocabulary/tdd` 完成 RED → GREEN → 下一片。串行执行，不做并行调度。
-3. **验证** — 用项目原生 test/type/lint/build 命令跑全量门禁；开发中定期跑单个测试文件与 typecheck。
-4. **自检 + 交接审查** — 自检是轻量门禁（全量门禁过 + 快速扫重复与命名），然后带**未提交改动**加载技能 `3-review`，显式传：审查基点（探测 `git symbolic-ref refs/remotes/origin/HEAD`，不写死 `main`）+ 实际 diff 范围、需求来源路径、diff 审查意图。
-5. **提交** — `/3-review` 通过（PASS 或 PASS WITH WARNINGS）后，加载技能 `5-git` 提交到当前分支；提交范围与动作需用户授权。
-
-## 边界
-
-- 本阶段串行实现，不做条件式并行调度；并行能力交由用户在其他场景按需要求。
-- `/3-review` 裁决 FAIL 时逐条修复后复评（回环规则见 `/3-review`）。
-- 提交动作交由 `/5-git` 承接并需用户授权，本阶段不直接 `git commit`。
+- **单 ticket / 一块工作** → 加载 `/implement`（其内驱动 `/tdd`，完成后可交 `/code-review`）
+- **整份 spec、愿并行** → `/implement-spec`
+- **只要 test-first 纪律、无完整 spec** → 直接 `/tdd`
+- **接口形状本身成问题** → 先查 `/codebase-design`
 
 ## 完成标准
 
-- 按 `/tdd` 串行完成每片红-绿-重构，最终合流态通过完整 test/type/lint/build 门禁。
-- 改动已交 `/3-review` 验收、通过后已交 `/5-git` 提交当前分支。
+- 约定 seam 上的测试为绿
+- 类型检查与相关测试已跑
+- 需要合流时改动可交 `/3-review`
 
-## 详细规则参考
+## 边界
 
-- `tdd`（canonical `vocabulary/tdd`）：红-绿-重构循环与测试纪律
-- `/3-review`：双轴审查与裁决
-- `/5-git`：提交、回滚、分支与远程同步（需授权）
+不重新规划需求 → `/1-plan`。不单独做 git 发布流程 → `/5-git`。

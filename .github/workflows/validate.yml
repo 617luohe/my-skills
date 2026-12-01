@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install dev deps
-        run: pip install -e ".[dev]"
-      - name: Gate (governance validation + pytest)
-        run: python scripts/check.py --claude-md 0-claude/references/template.md
+      - name: Install PyYAML
+        run: pip install pyyaml
+      - name: Validate skills
+        run: python scripts/validate_skills.py

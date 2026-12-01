@@ -1,3 +1,0 @@
-interface:
-  display_name: "Implementation"
-  short_description: "Implement with project-native checks and behavioral TDD"

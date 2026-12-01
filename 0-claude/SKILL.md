@@ -1,31 +1,42 @@
 ---
 name: 0-claude
-description: 初始化或修复 CLAUDE.md 小内核（工作哲学、记忆约定）。触发：新项目协作规则、初始化 CLAUDE、补齐规则块。
+description: >-
+  用 Karpathy 四原则初始化或修复 CLAUDE.md / AGENTS.md 小内核。
+  触发：新项目协作规则、初始化 CLAUDE、补齐规则块、AGENTS 指针。
 ---
 
-# 0-claude — CLAUDE.md 初始化器
+# 0-claude
 
-luohe，我来处理项目的 CLAUDE.md。
+只维护最小内核：工作哲学 + 记忆约定。路由不进规则文件，完整路由在 `/0-router`。
 
-**职责**：CLAUDE.md 只常驻最小内核（工作哲学 + 记忆约定），不含路由表；完整技能路由由 `0-router/SKILL.md` 独占。
+**唯一模板源**：[`references/template.md`](references/template.md)。改规则正文只改模板。
 
-**唯一模板源**：`references/template.md`。改规则正文只改模板一处。
+## 规则块
 
-## 规则块清单
-
-| 块       | 检测 H2       | 说明                      |
-| -------- | ------------- | ------------------------- |
-| 工作哲学 | `## 工作哲学` | 称呼 + Karpathy 四原则完整结构 + 权衡 + working-if 收尾 |
-| 记忆约定 | `## 记忆约定` | 触发/写入/检索/边界       |
+| 块 | 检测 H2 | 说明 |
+| --- | --- | --- |
+| 工作哲学 | `## 工作哲学` | 称呼 + Karpathy 四原则 |
+| 记忆约定 | `## 记忆约定` | 触发 / 写入 / 检索 / 边界 |
 
 ## 流程
 
-### 分支 A：无 CLAUDE.md
+### A：无 CLAUDE.md
 
-读 template → 替换项目名 → 写入 `./CLAUDE.md` → 可选写 AGENTS 指针（[references/agents-pointer.md](references/agents-pointer.md)）。
+读模板 → 替换 `{project-name}` → 写 `./CLAUDE.md` → 按需写 AGENTS 指针（[`references/agents-pointer.md`](references/agents-pointer.md)）。
 
-### 分支 B：已有 CLAUDE.md
+### B：已有 CLAUDE.md
 
-1. Fat 收敛：删除模板外块（`## 称呼规则`、`## 路由入口`、`## 本项目配置`、`## 工作流路由`、`## 支撑层`）；旧版详细格式的 `## 工作哲学`（Caveman/Karpathy/Vercel 子节）替换为新精简版。
-2. 按上表检测缺失块 → 从 template 切出并注入（顺序：工作哲学 → 记忆约定）。
-3. 两块齐全且无 Fat 残留 → 告知无需改动。
+1. 删模板外的 Fat 块（路由表、本项目配置长文、历史叙事）。
+2. 缺块则从模板注入（顺序：工作哲学 → 记忆约定）。
+3. 两块齐全且无 Fat → 报告无需改动。
+
+### AGENTS.md
+
+- 已有与 CLAUDE.md 内容平行的第二份 → 收敛为指针，不双源维护。
+- 仅需跨宿主兼容时写指针文件，不复制正文。
+
+## 边界
+
+- 不做知识库全局校准 → `/0-neat-freak`
+- 不写技能路由表 → `/0-router`
+- 不把机制细节塞进 CLAUDE.md；细节进 docs

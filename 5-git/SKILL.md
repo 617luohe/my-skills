@@ -1,32 +1,30 @@
 ---
 name: 5-git
-description: Git 版本管理：初始化、保存、查看历史、回滚、分支与远程同步。
+description: >-
+  Git 版本管理：提交、分支、同步、回滚。
+  触发：commit、push、分支、同步远程、回滚。
 ---
 
-# 5-git — Git 版本管理
+# 5-git
 
-处理 Git 保存、查看、回滚、分支和远程同步。
+本地功能层。mattpocock 核心不含通用 git 流程；本技能只做安全、可验证的 git 操作。
 
-## 流程
+## 原则
 
-1. 确认目标：初始化、查看、提交、回滚、分支还是远程同步；先读当前 `git status` 再动手。
-2. **授权**：保存、提交、推送都要用户明确授权，只处理用户明确要求的内容。
-3. **暂存**：优先 `git add <具体文件>`，不用 `git add .`。
-4. **回滚**：默认 `git revert <commit>`，不用 `reset`。
-5. **危险操作**（`reset --hard`、`push --force`、`branch -D`）：先确认影响范围再执行。
-6. **首次推送**：`git push -u origin $(git branch --show-current)`，不硬编码 `main`。
+- 用户没点名提交就不要 commit
+- 不改 git config；不做 force push 到 main/master（除非用户明确要求并已警告）
+- 不跳过 hooks，除非用户明确要求
+- 推送仅在用户明确要求时执行
 
-## 常见任务速查
+## 常用路径
 
-- 初始化：`git init`
-- 保存：`git add <具体文件>` → `git commit`
-- 历史：`git log --oneline --graph`
-- 变更：`git diff`
-- 回滚：`git revert <commit>`
-- 分支：创建 / 切换 / 删除已合并分支
-- 远程：`git remote add origin <url>`；首次 `git push -u origin $(git branch --show-current)`；后续 `git push` / `git pull`
+1. **保存**：`status` + `diff` + `log` 风格对齐 → stage → commit
+2. **同步**：`fetch` / `pull --ff-only` / `push -u`
+3. **分支**：从最新基线开分支；命名简短表意
+4. **回滚**：优先可逆操作；破坏性动作先说明再执行
 
-## 完成标准
+写 PR 时加载 `/pr`。
 
-- Git 操作成功、无错误退出码，`git status` 处于预期状态。
-- 提交或推送的范围、目标与用户授权一致。
+## 边界
+
+代码没做完先别为了“干净”硬提交。审查未过且用户要审完再提时，先 `/3-review`。

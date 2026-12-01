@@ -1,3 +1,0 @@
-interface:
-  display_name: "Vault Publisher"
-  short_description: "Fixed-vault git publish (internal worker)"
