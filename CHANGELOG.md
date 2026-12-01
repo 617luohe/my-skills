@@ -4,6 +4,7 @@
 
 - 路由器只在「不知道用哪个技能」时进入。单文件或单模块的明确修改直接做，不进规划和实施。
 - 审查只留 `3-review`，难 bug 只留 `4-debug`，TDD 纪律由 `2-implement` / `4-debug` 按路径打开。`code-review`、`diagnosing-bugs`、`tdd`、`to-spec`、`to-tickets`、`grill-me` 改为 user，不作为自动入口。
+- `scripts/deploy_cursor.py` 把上述壳装到 `~/.cursor/skills`，把被壳打开的核心装到 `~/.cursor/skills-library`，并从自动清单移除重复入口。
 
 ## 4.0.0 — 2026-12-01
 
