@@ -1,21 +1,24 @@
 ---
 name: 4-debug
 description: >-
-  难 bug 与性能回归的纪律化诊断，修复带回归测试。
-  触发：debug、diagnose、修不掉、间歇失败、性能回退。
+  难 bug、性能回退、间歇失败。
+  触发：debug、性能回退、间歇失败。
 ---
 
 # 4-debug
 
-功能层薄壳。加载并遵循 `/diagnosing-bugs`；修复循环用 `/tdd`。
+诊断难 bug 和性能回退。单行、原因已经明确的修改直接改，不进入本技能。
 
-## 流程
+## 步骤
 
-1. 建立 tight feedback loop（一条命令稳定复现红）
-2. 按 `/diagnosing-bugs` 推进假设与验证
-3. 修复 + 回归测试（`/tdd`）
-4. 交 `/3-review`；同会话可考虑 `/retro` 问如何预防
+1. 打开用户主目录 `.cursor/skills-library/diagnosing-bugs/SKILL.md`（本仓库副本：`core/diagnosing-bugs/SKILL.md`），按它的阶段做完。
+2. 写修复的回归测试时，打开 `.cursor/skills-library/tdd/SKILL.md`（副本：`core/tdd/SKILL.md`）。
+3. 改动留在工作区，交给 `/3-review`。用户要求保存后，再打开 `/5-git`。
 
-## 边界
+堆在外面、还没整理的 issue，先打开 `.cursor/skills-library/triage/SKILL.md`（副本：`core/triage/SKILL.md`）。
 
-外部涌入、未整理的 issue 堆 → 先 `/triage`。方案级重做 → `/1-plan`。
+## 完成标准
+
+- diagnosing-bugs 的阶段已经走完，或写明跳过哪一阶段以及依据。
+- 修复带有回归测试，或写明等价验证。
+- 改动还没提交。

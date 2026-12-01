@@ -1,22 +1,24 @@
 ---
 name: 3-review
 description: >-
-  自固定基点审查改动：Standards + Spec 双轴。
-  触发：review、审查、验收、看 PR、架构评估。
+  审查一份已经存在的 diff。
+  触发：审查改动、review。
 ---
 
 # 3-review
 
-功能层薄壳。加载并遵循 `/code-review`。
+审查已有改动。难 bug 的定位交给 `/4-debug`。
 
-## 用法
+## 步骤
 
-1. 确认基点（commit / branch / tag / merge-base）与来源 spec/issue（若有）
-2. 调用 `/code-review`
-3. 裁决未通过则回到 `/2-implement` 或 `/4-debug`；通过后可交 `/5-git`
+1. 记下基点：用户给的 commit、branch、tag，或远端默认分支。没给就问一个。
+2. 打开用户主目录 `.cursor/skills-library/code-review/SKILL.md`（本仓库副本：`core/code-review/SKILL.md`），按其中的 Standards 与 Spec 两轴审查。
+3. 用一句话给出通过或不通过，并列出要改的点。
+4. 不通过就回到 `/2-implement` 或 `/4-debug`。通过后，用户要求保存时才打开 `/5-git`。
 
-架构评估（代码库健康）若目标是找 deepening 机会，改走 `/improve-codebase-architecture`。
+模块接口、seam、加深机会交给 `/codebase-design`，不在本技能里展开。
 
-## 边界
+## 完成标准
 
-不替代难 bug 诊断 → `/4-debug`。不写知识库全局校准 → `/0-neat-freak`。
+- 基点已写明。
+- 两轴都有结论，并有一句通过或不通过。

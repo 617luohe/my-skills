@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.1.0 — 2026-12-01
+
+- 路由器只在「不知道用哪个技能」时进入。单文件或单模块的明确修改直接做，不进规划和实施。
+- 审查只留 `3-review`，难 bug 只留 `4-debug`，TDD 纪律由 `2-implement` / `4-debug` 按路径打开。`code-review`、`diagnosing-bugs`、`tdd`、`to-spec`、`to-tickets`、`grill-me` 改为 user，不作为自动入口。
+
 ## 4.0.0 — 2026-12-01
 
 彻底重构为三层体系：
