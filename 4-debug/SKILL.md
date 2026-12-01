@@ -9,13 +9,13 @@ description: >-
 
 诊断难 bug 和性能回退。单行、原因已经明确的修改直接改，不进入本技能。
 
+核心文件在用户主目录 `.skills-manager/skills/<name>/SKILL.md`。没有该目录时，打开本仓库 `core/<name>/SKILL.md`。
+
 ## 步骤
 
-1. 打开用户主目录 `.cursor/skills-library/diagnosing-bugs/SKILL.md`（本仓库副本：`core/diagnosing-bugs/SKILL.md`），按它的阶段做完。
-2. 写修复的回归测试时，打开 `.cursor/skills-library/tdd/SKILL.md`（副本：`core/tdd/SKILL.md`）。
+1. 打开核心 `diagnosing-bugs`，按它的阶段做完。
+2. 写修复的回归测试时，打开核心 `tdd`。
 3. 改动留在工作区，交给 `/3-review`。用户要求保存后，再打开 `/5-git`。
-
-堆在外面、还没整理的 issue，先打开 `.cursor/skills-library/triage/SKILL.md`（副本：`core/triage/SKILL.md`）。
 
 ## 完成标准
 

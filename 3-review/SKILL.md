@@ -9,10 +9,12 @@ description: >-
 
 审查已有改动。难 bug 的定位交给 `/4-debug`。
 
+核心 `code-review` 在用户主目录 `.skills-manager/skills/code-review/SKILL.md`。没有该目录时，打开本仓库 `core/code-review/SKILL.md`。
+
 ## 步骤
 
 1. 记下基点：用户给的 commit、branch、tag，或远端默认分支。没给就问一个。
-2. 打开用户主目录 `.cursor/skills-library/code-review/SKILL.md`（本仓库副本：`core/code-review/SKILL.md`），按其中的 Standards 与 Spec 两轴审查。
+2. 打开核心 `code-review`，按其中的 Standards 与 Spec 两轴审查。
 3. 用一句话给出通过或不通过，并列出要改的点。
 4. 不通过就回到 `/2-implement` 或 `/4-debug`。通过后，用户要求保存时才打开 `/5-git`。
 

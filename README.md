@@ -44,4 +44,4 @@ python scripts/validate_skills.py
 ## 分发
 
 改这里 → commit。本机要生效时再跑 `python scripts/deploy_cursor.py`。
-自动清单用壳的名字，例如 `/0-router`、`/3-review`。`tdd` 和 `code-review` 在用户主目录 `.cursor/skills-library/`。
+自动清单用壳的名字，例如 `/0-router`、`/3-review`。`tdd` 和 `code-review` 留在用户主目录 `.skills-manager/skills/`，不进自动清单。

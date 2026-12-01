@@ -9,15 +9,15 @@ description: >-
 
 按已有 spec 或任务清单实现。单文件、意图明确的修改不进入本技能。
 
+核心 `tdd` 在用户主目录 `.skills-manager/skills/tdd/SKILL.md`。没有该目录时，打开本仓库 `core/tdd/SKILL.md`。
+
 ## 步骤
 
 1. 读 spec 或任务清单，写下验收标准，以及这次允许修改的范围。
-2. 打开用户主目录 `.cursor/skills-library/tdd/SKILL.md`（本仓库副本：`core/tdd/SKILL.md`），按红-绿-重构做。一次只做一块。
+2. 打开核心 `tdd`，按红-绿-重构做。一次只做一块。有阻塞关系时，先做没有未完成前置的那一块。
 3. 接口怎么划分还没定时，先打开 `/codebase-design`，定完再回到第 2 步。
 4. 跑这个项目自己的测试和类型检查。
 5. 改动留在工作区，交给 `/3-review`。用户要求保存后，再打开 `/5-git`。
-
-整份 spec 的任务之间有阻塞关系、要看任务图时，打开 `.cursor/skills-library/implement-spec/SKILL.md`（副本：`core/implement-spec/SKILL.md`）只取任务图。提交和审查仍按第 5 步。
 
 ## 完成标准
 

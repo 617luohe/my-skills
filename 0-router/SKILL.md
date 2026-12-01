@@ -42,7 +42,7 @@ description: >-
 
 ## 核心文件
 
-`code-review`、`diagnosing-bugs`、`tdd`、`to-spec`、`to-tickets` 没有自动入口。需要时打开用户主目录 `.cursor/skills-library/<name>/SKILL.md`。本仓库同一份在 `core/<name>/SKILL.md`。打开存在的那一份。
+`code-review`、`diagnosing-bugs`、`tdd`、`to-spec`、`to-tickets` 没有自动入口。打开用户主目录 `.skills-manager/skills/<name>/SKILL.md`。本仓库同一份在 `core/<name>/SKILL.md`。本机有 skills-manager 时打开前一份。
 
 ## 完成标准
 

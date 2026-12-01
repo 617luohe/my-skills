@@ -9,15 +9,16 @@ description: >-
 
 只做规划。不改业务代码，不提交。
 
+核心文件在用户主目录 `.skills-manager/skills/<name>/SKILL.md`。没有该目录时，打开本仓库 `core/<name>/SKILL.md`。
+
 ## 分流
 
 1. **念头未定** → 打开 `/grilling`，追问到能拍板。
-2. **追问时还要写下 ADR 和术语表** → 打开用户主目录 `.cursor/skills-library/grill-with-docs/SKILL.md`（本仓库副本：`core/grill-with-docs/SKILL.md`）。
-3. **领域词模糊** → 打开 `/domain-modeling`。
-4. **状态或界面在纸上定不下来** → 打开 `/prototype`。
-5. **共识已经够，要写成 spec** → 打开 `.cursor/skills-library/to-spec/SKILL.md`（副本：`core/to-spec/SKILL.md`）。
-6. **spec 要拆成可执行任务** → 打开 `.cursor/skills-library/to-tickets/SKILL.md`（副本：`core/to-tickets/SKILL.md`）。
-7. **一次会话放不下的大地图** → 打开 `.cursor/skills-library/wayfinder/SKILL.md`（副本：`core/wayfinder/SKILL.md`），雾散后再走第 5 步。
+2. **领域词模糊** → 打开 `/domain-modeling`。
+3. **状态或界面在纸上定不下来** → 打开 `/prototype`。
+4. **共识已经够，要写成 spec** → 打开核心 `to-spec`。
+5. **spec 要拆成可执行任务** → 打开核心 `to-tickets`。
+6. **一次会话放不下** → 继续用 `/grilling` 把决策拆小，不另开技能。
 
 单文件、意图已经明确的修改：停止规划，直接改。多文件且方案已定：把 spec 或任务清单交给 `/2-implement`。
 
