@@ -4,7 +4,10 @@
   "path": "core/triage",
   "path_key": "core/triage",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

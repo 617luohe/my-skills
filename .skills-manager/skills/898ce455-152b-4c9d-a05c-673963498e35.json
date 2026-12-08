@@ -4,7 +4,10 @@
   "path": "4-debug",
   "path_key": "4-debug",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

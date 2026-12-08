@@ -4,7 +4,10 @@
   "path": "1-plan",
   "path_key": "1-plan",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

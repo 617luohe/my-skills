@@ -4,7 +4,10 @@
   "path": "5-git",
   "path_key": "5-git",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

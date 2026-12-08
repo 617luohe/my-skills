@@ -4,7 +4,10 @@
   "path": "core/wait-what",
   "path_key": "core/wait-what",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

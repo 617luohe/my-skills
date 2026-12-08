@@ -4,7 +4,10 @@
   "path": "core/code-review",
   "path_key": "core/code-review",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

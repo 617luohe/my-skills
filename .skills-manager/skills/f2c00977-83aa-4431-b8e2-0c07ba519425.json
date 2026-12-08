@@ -4,7 +4,10 @@
   "path": "core/setup-matt-pocock-skills",
   "path_key": "core/setup-matt-pocock-skills",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

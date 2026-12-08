@@ -4,7 +4,10 @@
   "path": "core/improve-codebase-architecture",
   "path_key": "core/improve-codebase-architecture",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

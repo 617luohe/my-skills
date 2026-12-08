@@ -4,7 +4,10 @@
   "path": "core/pr",
   "path_key": "core/pr",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

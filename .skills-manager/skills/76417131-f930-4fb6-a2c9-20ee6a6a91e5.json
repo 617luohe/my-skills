@@ -4,7 +4,10 @@
   "path": "core/grill-me",
   "path_key": "core/grill-me",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

@@ -4,7 +4,10 @@
   "path": "0-router",
   "path_key": "0-router",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

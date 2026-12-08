@@ -4,7 +4,10 @@
   "path": "core/writing-for-agents",
   "path_key": "core/writing-for-agents",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

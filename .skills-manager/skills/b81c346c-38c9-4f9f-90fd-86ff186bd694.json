@@ -4,7 +4,10 @@
   "path": "core/codebase-design",
   "path_key": "core/codebase-design",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

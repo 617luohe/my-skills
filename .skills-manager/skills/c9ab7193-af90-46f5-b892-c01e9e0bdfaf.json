@@ -4,7 +4,10 @@
   "path": "core/to-tickets",
   "path_key": "core/to-tickets",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

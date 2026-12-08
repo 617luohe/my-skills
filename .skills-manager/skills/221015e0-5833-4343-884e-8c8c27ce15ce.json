@@ -4,7 +4,10 @@
   "path": "core/domain-modeling",
   "path_key": "core/domain-modeling",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,

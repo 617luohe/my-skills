@@ -4,7 +4,10 @@
   "path": "core/implement-spec",
   "path_key": "core/implement-spec",
   "enabled": true,
-  "tags": [],
+  "tags": [
+    "my-skills",
+    "workflow"
+  ],
   "source": {
     "type": "import",
     "ref": null,
