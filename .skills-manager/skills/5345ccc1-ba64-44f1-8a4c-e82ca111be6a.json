@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "5345ccc1-ba64-44f1-8a4c-e82ca111be6a",
+  "path": "core/writing-for-agents",
+  "path_key": "core/writing-for-agents",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

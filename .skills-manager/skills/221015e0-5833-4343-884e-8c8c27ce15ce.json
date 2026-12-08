@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "221015e0-5833-4343-884e-8c8c27ce15ce",
+  "path": "core/domain-modeling",
+  "path_key": "core/domain-modeling",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

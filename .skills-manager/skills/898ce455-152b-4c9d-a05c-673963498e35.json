@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "898ce455-152b-4c9d-a05c-673963498e35",
+  "path": "4-debug",
+  "path_key": "4-debug",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

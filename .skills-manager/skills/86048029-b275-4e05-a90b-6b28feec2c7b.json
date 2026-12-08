@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "86048029-b275-4e05-a90b-6b28feec2c7b",
+  "path": "core/implement-spec",
+  "path_key": "core/implement-spec",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

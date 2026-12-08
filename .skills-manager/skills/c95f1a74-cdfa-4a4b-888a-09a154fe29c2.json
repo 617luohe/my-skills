@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "c95f1a74-cdfa-4a4b-888a-09a154fe29c2",
+  "path": "core/handoff",
+  "path_key": "core/handoff",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

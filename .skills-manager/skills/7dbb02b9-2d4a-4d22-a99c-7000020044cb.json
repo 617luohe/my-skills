@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "7dbb02b9-2d4a-4d22-a99c-7000020044cb",
+  "path": "0-claude",
+  "path_key": "0-claude",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

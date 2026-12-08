@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "f21a4d6f-5935-4ed6-9942-3b4fd8c84aae",
+  "path": "core/wizard",
+  "path_key": "core/wizard",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

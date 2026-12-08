@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "2d83d36b-9ca3-405a-a3fc-463d52e3b288",
+  "path": "0-router",
+  "path_key": "0-router",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

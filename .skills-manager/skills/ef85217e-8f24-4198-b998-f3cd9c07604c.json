@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "ef85217e-8f24-4198-b998-f3cd9c07604c",
+  "path": "0-neat-freak",
+  "path_key": "0-neat-freak",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}

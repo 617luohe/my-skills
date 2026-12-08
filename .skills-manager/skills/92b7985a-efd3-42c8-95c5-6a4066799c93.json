@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "skill_id": "92b7985a-efd3-42c8-95c5-6a4066799c93",
+  "path": "5-git",
+  "path_key": "5-git",
+  "enabled": true,
+  "tags": [],
+  "source": {
+    "type": "import",
+    "ref": null,
+    "subpath": null,
+    "branch": null
+  }
+}
