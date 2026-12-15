@@ -1,11 +1,11 @@
 ---
-name: 0-luohe
+name: luohe
 description: >-
   任务入口：不知道用哪个技能时先读，把任务送到原版核心技能；目标明确的简单修改直接做。
   触发：路由、选路径、不知道用哪个技能、方案未定。
 ---
 
-# 0-luohe
+# luohe
 
 本文件只决定下一步；具体规则以下游原版 `SKILL.md` 为准，不在这里复述。
 
@@ -35,7 +35,7 @@ description: >-
 | 交接 / 给别人填的问卷 | `handoff` / `to-questionnaire` |
 | 复盘 / 教学 / 对话没接上 | `retro` / `teach` / `wait-what` |
 | 首次配置本套工程流 | `setup-matt-pocock-skills` |
-| 文档、规则、记忆与代码不一致 | `0-neat-freak` |
+| 文档、规则、记忆与代码不一致 | `neat-freak` |
 
 ## 边界
 

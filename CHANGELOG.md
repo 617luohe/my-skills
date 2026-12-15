@@ -2,10 +2,10 @@
 
 ## 5.0.0 — 2026-12-15
 
-- 删除 `0-claude`、`1-plan` … `6-sum` 功能壳与 `scripts/deploy_cursor.py`：`0-luohe` 直接调度 `core/` 原版技能，不再经过壳。
-- 删除 `skills-manifest.yaml`：技能发现回到目录本身；校验脚本直接扫描 `0-luohe`、`0-neat-freak`、`core/*`。
+- 删除 `0-claude`、`1-plan` … `6-sum` 功能壳与 `scripts/deploy_cursor.py`：`luohe` 直接调度 `core/` 原版技能，不再经过壳。
+- 删除 `skills-manifest.yaml`：技能发现回到目录本身；校验脚本直接扫描 `luohe`、`neat-freak`、`core/*`。
 - 删除误提交的 `.skills-manager/` 运行时数据并加入 `.gitignore`。
-- 仅保留 `0-luohe`（原 `0-router`）、`0-neat-freak` 两个用户入口；`core/*` 保持原版不改编。
+- 仅保留 `luohe`（原 `0-router`）、`neat-freak`（原 `0-neat-freak`）两个用户入口；`core/*` 保持原版不改编。
 
 ## 4.1.0 — 2026-12-01
 
