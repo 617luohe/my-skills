@@ -1,50 +1,43 @@
 ---
 name: 0-router
 description: >-
-  只在用户还没决定用哪个技能时加载。
-  触发：不知道用哪个技能。
+  任务入口：不知道用哪个技能时先读，把任务送到原版核心技能；目标明确的简单修改直接做。
+  触发：路由、选路径、不知道用哪个技能、方案未定。
 ---
 
 # 0-router
 
-本文件只回答「下一份要打开的技能是哪一个」。下游步骤留在那个技能里。
+本文件只决定下一步；具体规则以下游原版 `SKILL.md` 为准，不在这里复述。
 
-## 代码改动
+打开核心：本仓库 `core/<name>/SKILL.md`；已安装时 `~/.skills-manager/skills/core/<name>/SKILL.md`。
 
-先看规模。S 和 M 到此结束。
+## 先判规模
 
-| 规模 | 判定 | 下一份技能 |
-| --- | --- | --- |
-| S | 单文件、无歧义、容易撤销 | 直接改。用户要求保存时再打开 `/5-git` |
-| M | 单模块、方案已经明确 | 直接做。用户要求保存时再打开 `/5-git` |
-| L | 多文件、方案已定、有行为变化 | `/2-implement` |
-| XL | 多模块、方案未定 | `/1-plan` |
+单文件或单模块、方案已定、容易撤销 → 直接做。多文件或方案未定 → 按下表只选一个入口。
 
-## 其他目标
+## 按意图分流
 
-按顺序命中一条就停：
+| 意图 | 打开（core 原版） |
+| --- | --- |
+| 压测想法 / 追问需求 / 一次会话装不下 | `grilling` / `grill-me` / `grill-with-docs` / `wayfinder` |
+| 术语、GLOSSARY、ADR | `domain-modeling` |
+| 一次性验证状态或界面 | `prototype` |
+| 写成 spec / 拆 tasks | `to-spec` → `to-tickets` |
+| 外部 issue / PR 分诊 | `triage` |
+| 按 spec/ticket 实现 | `implement-spec` / `implement`；test-first 用 `tdd` |
+| 审查已有 diff / PR | `code-review` |
+| 难 bug、性能回退、间歇失败 | `diagnosing-bugs` |
+| 模块接口 / 架构加深 | `codebase-design` / `improve-codebase-architecture` |
+| 研究查证并沉淀 | `research` |
+| 写 PR 描述 | `pr` |
+| 写 skill / AGENTS.md / CLAUDE.md | `writing-for-agents` |
+| 只有人能做的配置 / 凭据 | `wizard` |
+| 交接 / 给别人填的问卷 | `handoff` / `to-questionnaire` |
+| 复盘 / 教学 / 对话没接上 | `retro` / `teach` / `wait-what` |
+| 首次配置本套工程流 | `setup-matt-pocock-skills` |
+| 文档、规则、记忆与代码不一致 | `0-neat-freak` |
 
-1. 缺 `CLAUDE.md` 或 `AGENTS.md`，或只要小内核 → `/0-claude`
-2. 文档、规则、记忆和代码不一致，或点名洁癖 → `/0-neat-freak`
-3. 难 bug、性能回退、间歇失败 → `/4-debug`
-4. 审查已经存在的 diff → `/3-review`
-5. 提交、分支、同步、回滚 → `/5-git`
-6. 只沉淀这次会话 → `/6-sum`
-7. 方案未定，或要写成 spec、拆成任务 → `/1-plan`
-8. 写给 agent 的文档 → `/writing-for-agents`
-9. 只有人能做的配置、凭据、迁移 → `/wizard`
-10. 用户要追问、压测一个想法 → `/grilling`
-11. 术语、GLOSSARY 或 ADR → `/domain-modeling`
-12. 用一次性原型验证状态或界面 → `/prototype`
-13. 模块接口、seam、加深 → `/codebase-design`
+## 边界
 
-都不中时，只问一个最能区分的问题。
-
-## 核心文件
-
-`code-review`、`diagnosing-bugs`、`tdd`、`to-spec`、`to-tickets` 没有自动入口。打开用户主目录 `.skills-manager/skills/<name>/SKILL.md`。本仓库同一份在 `core/<name>/SKILL.md`。本机有 skills-manager 时打开前一份。
-
-## 完成标准
-
-- 已选定上表中的一个下一步，或已判定为直接改。
-- S 和 M 没有进入 `/1-plan` 或 `/2-implement`。
+- 只选一个入口；信息不足时只问一个最能区分的问题。
+- 用户没明确要求不 commit、不 push；不 force push 主分支。
