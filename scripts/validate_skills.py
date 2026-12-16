@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the v5 layout: top-level skills plus core/*."""
+"""Validate the layout, routing coverage, dead refs, and upstream pins."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def validate() -> list[str]:
     for skill_md in skill_files():
         rel = skill_md.relative_to(ROOT).as_posix()
         expected = skill_md.parent.name
-        text = skill_md.read_text(encoding="utf-8")
+        text = skill_md.read_bytes().decode("utf-8")
         if "\r" in text:
             errors.append(f"CRLF in {rel}")
         if any(line.endswith((" ", "\t")) for line in text.splitlines()):
@@ -51,7 +51,40 @@ def validate() -> list[str]:
             seen.add(name)
         if not DESC_RE.search(fm):
             errors.append(f"frontmatter missing description: {rel}")
+    validate_routes(errors)
+    validate_lock(errors)
     return errors
+
+
+def validate_routes(errors: list[str]) -> None:
+    luohe_md = ROOT / "luohe" / "SKILL.md"
+    if not luohe_md.is_file():
+        errors.append("missing luohe/SKILL.md")
+        return
+    text = luohe_md.read_text(encoding="utf-8")
+    core = ROOT / "core"
+
+    reachable = [p.name for p in sorted(ROOT.iterdir()) if p.is_dir() and (p / "SKILL.md").is_file() and p.name != "luohe"]
+    if core.is_dir():
+        reachable += [p.name for p in sorted(core.iterdir()) if p.is_dir() and (p / "SKILL.md").is_file()]
+    for name in reachable:
+        if name not in text:
+            errors.append(f"skill not routed from luohe/SKILL.md: {name}")
+
+    for ref in sorted(set(re.findall(r"core/([a-z0-9-]+)", text))):
+        if not (core / ref / "SKILL.md").is_file():
+            errors.append(f"dead core reference in luohe/SKILL.md: core/{ref}")
+
+
+def validate_lock(errors: list[str]) -> None:
+    lock = ROOT / "core" / "UPSTREAM.lock"
+    if not lock.is_file():
+        errors.append("missing core/UPSTREAM.lock")
+        return
+    text = lock.read_text(encoding="utf-8")
+    for key in ("mattpocock/skills=", "khazix-skills(neat-freak)="):
+        if not re.search(rf"^{re.escape(key)}\S+$", text, re.MULTILINE):
+            errors.append(f"core/UPSTREAM.lock missing pin: {key}")
 
 
 def main() -> int:

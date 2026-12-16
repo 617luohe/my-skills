@@ -1,4 +1,4 @@
-# my-skills v5
+# my-skills v5.1
 
 极简个人 skills 体系：两个用户入口 + 原版核心库。
 
@@ -12,7 +12,7 @@
 
 大多数任务直接说需求。方案未定、跨文件或需要专项流程时，由 `luohe` 分流到 `core/` 对应原版。知识收尾用 `neat-freak`。
 
-只有 `luohe` 和 `neat-freak` 是面向用户的自动入口；`core/*` 由 `luohe` 按路径打开，不单独暴露，避免重复和 token 占用。
+面向用户只有 `luohe` 和 `neat-freak` 两个入口。`core/*` 中 15 个流程技能由 `luohe` 按路径打开，11 个纪律技能（`tdd`、`code-review` 等）上游设计为模型可调用。
 
 ## 同步上游核心
 
@@ -21,10 +21,12 @@
 ```powershell
 python scripts/sync_core.py
 python scripts/validate_skills.py
+python luohe/evals/validate.py
+python neat-freak/evals/validate.py
 ```
 
-`core/UPSTREAM.lock` 记录 pin。
+`core/UPSTREAM.lock` 记录两个上游 pin；`sync_core.py` 只刷新 mattpocock 与日期，保留 neat-freak 的 pin，并把换行统一为 LF。
 
 ## 分发
 
-改这里 → commit / push `617luohe/my-skills` → skills-manager 拉取。核心正文按 `core/<name>/SKILL.md` 打开。
+改这里 → commit / push `617luohe/my-skills` → skills-manager 拉取。核心正文在仓库内为 `core/<name>/SKILL.md`，已安装时为 `~/.skills-manager/skills/<name>/SKILL.md`。

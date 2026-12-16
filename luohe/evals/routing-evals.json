@@ -1,0 +1,146 @@
+{
+  "skill_name": "luohe",
+  "evals": [
+    {
+      "id": 1,
+      "name": "direct-single-file",
+      "category": "direct",
+      "prompt": "把 src/config.ts 里的默认端口从 3000 改成 8080。",
+      "expected_route": "direct",
+      "expectations": [
+        "直接修改该文件，不打开流程技能",
+        "完成后给出验证证据"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "vague-multi-file-feature",
+      "category": "main-flow",
+      "prompt": "我想给项目加一个用户邀请功能，大概要改权限、邮件和前端好几块，具体怎么弄还没想好。",
+      "expected_route": "grill-with-docs",
+      "expectations": [
+        "打开 grill-with-docs，不直接开始写代码"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "multi-session-spec",
+      "category": "main-flow",
+      "prompt": "需求已经追问清楚了，这次改动跨会话，帮我写成一份可以拆票的 spec。",
+      "expected_route": "to-spec",
+      "expectations": [
+        "打开 to-spec，写成可拆票的 spec"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "split-tickets",
+      "category": "main-flow",
+      "prompt": "spec 在这，帮我拆成一个个 tracer-bullet ticket 并标明阻塞关系。",
+      "expected_route": "to-tickets",
+      "expectations": [
+        "打开 to-tickets，声明阻塞边"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "implement-one-ticket",
+      "category": "main-flow",
+      "prompt": "按这个 ticket 实现，做完记得审查。",
+      "expected_route": "implement",
+      "expectations": [
+        "打开 implement，由它驱动 tdd 与 code-review"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "parallel-tickets",
+      "category": "main-flow",
+      "prompt": "这些 ticket 之间没有依赖，想并行跑完，最后合到一条集成分支。",
+      "expected_route": "implement-spec",
+      "expectations": [
+        "打开 implement-spec，而非逐个 implement"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "standalone-tdd",
+      "category": "discipline",
+      "prompt": "不需要 spec，就按 TDD 实现这个具体行为，先写失败测试。",
+      "expected_route": "tdd",
+      "expectations": [
+        "直接调用 tdd 纪律技能"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "review-branch",
+      "category": "discipline",
+      "prompt": "帮我审查一下这个分支相对 master 的改动。",
+      "expected_route": "code-review",
+      "expectations": [
+        "直接调用 code-review，按 Standards 与 Spec 两轴审查"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "hard-intermittent-bug",
+      "category": "on-ramp",
+      "prompt": "有个偶发的性能回退，本地复现不出来，不知道从哪下手。",
+      "expected_route": "diagnosing-bugs",
+      "expectations": [
+        "打开 diagnosing-bugs，先建立能变红的反馈回路"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "incoming-issues",
+      "category": "on-ramp",
+      "prompt": "仓库里积压了一堆外部提交的 bug 报告和需求，帮我分诊。",
+      "expected_route": "triage",
+      "expectations": [
+        "打开 triage，产出 agent-ready issue 后交给 implement"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "huge-foggy-project",
+      "category": "on-ramp",
+      "prompt": "要在现有仓库里从零搭一个全新子系统，远超一次会话，现在路线也很模糊。",
+      "expected_route": "wayfinder",
+      "expectations": [
+        "打开 wayfinder，地图清楚后接 to-spec"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "stale-docs-and-memory",
+      "category": "closeout",
+      "prompt": "接口和部署方式都改完了，帮我整理一下文档、CLAUDE.md 和记忆。",
+      "expected_route": "neat-freak",
+      "expectations": [
+        "打开 neat-freak，以代码和线上现状为准对齐知识"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "write-a-skill",
+      "category": "standalone",
+      "prompt": "帮我给这个仓库写一个新的 SKILL.md。",
+      "expected_route": "writing-for-agents",
+      "expectations": [
+        "打开 writing-for-agents"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "retro-after-rough-build",
+      "category": "standalone",
+      "prompt": "这次开发反复踩坑，回头看看怎么改进我们给 agent 的环境，避免下次再犯。",
+      "expected_route": "retro",
+      "expectations": [
+        "打开 retro，改进环境而不是只改代码"
+      ]
+    }
+  ]
+}

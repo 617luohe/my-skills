@@ -15,6 +15,7 @@ REF = REPO / "references" / "skills"
 CORE = ROOT / "core"
 LOCK = CORE / "UPSTREAM.lock"
 
+# ask-matt is intentionally absent: luohe replaces it as the user interface/router.
 ENGINEERING = [
     "code-review",
     "codebase-design",
@@ -47,11 +48,23 @@ PRODUCTIVITY = [
 ]
 
 
+TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".sh", ".cjs", ".js", ".json", ".py", ".txt"}
+
+
 def git_head(path: Path) -> str:
     return subprocess.check_output(
         ["git", "-c", f"safe.directory={path}", "-C", str(path), "rev-parse", "HEAD"],
         text=True,
     ).strip()
+
+
+def normalize_newlines(path: Path) -> None:
+    for file in path.rglob("*"):
+        if file.is_file() and file.suffix in TEXT_SUFFIXES:
+            data = file.read_bytes()
+            fixed = data.replace(b"\r\n", b"\n")
+            if fixed != data:
+                file.write_bytes(fixed)
 
 
 def sync(dry_run: bool) -> None:
@@ -73,15 +86,19 @@ def sync(dry_run: bool) -> None:
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(src, dest)
+        normalize_newlines(dest)
 
     if dry_run:
         return
 
     matt = git_head(REF)
-    LOCK.write_text(
-        f"mattpocock/skills={matt}\nsynced={date.today().isoformat()}\n",
-        encoding="utf-8",
-    )
+    preserved = []
+    if LOCK.exists():
+        for line in LOCK.read_text(encoding="utf-8").splitlines():
+            if line.startswith("khazix-skills(neat-freak)="):
+                preserved.append(line)
+    lines = [f"mattpocock/skills={matt}", *preserved, f"synced={date.today().isoformat()}"]
+    LOCK.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {LOCK} ({matt[:12]})")
 
 

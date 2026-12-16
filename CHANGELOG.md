@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.1.0 — 2026-12-16
+
+- 保持 `luohe` 简洁入口结构不变：修正已安装路径为 `~/.skills-manager/skills/<name>/SKILL.md`，补一句“原版正文是唯一规则”。
+- 新增 `luohe/evals/` 路由 eval 与结构校验；`validate_skills.py` 增加路由覆盖、死引用、双上游 pin 校验并修复 CRLF 检测；CI 增加 eval 校验。
+- `sync_core.py` 保留 `khazix-skills(neat-freak)` pin，同步统一 LF。
+- 架构文档补三层结构与效率度量。
+
 ## 5.0.0 — 2026-12-15
 
 - 删除 `0-claude`、`1-plan` … `6-sum` 功能壳与 `scripts/deploy_cursor.py`：`luohe` 直接调度 `core/` 原版技能，不再经过壳。
