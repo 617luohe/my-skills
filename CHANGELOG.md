@@ -3,7 +3,7 @@
 ## 5.2.1 — 2026-12-23
 
 - `validate_skills.py` 校验顶层入口只允许 `luohe`、`neat-freak`、`codify`；`README.md` 删除重复的入口说明与 frontmatter 统计。
-- 修正 `sync_core.py` 上游快照路径为 `references/mattpocock-skills`，写 `UPSTREAM.lock` 固定 LF；按 pin 重同步 `core/` 与 `neat-freak/SKILL.md`。
+- 修正 `sync_core.py` 上游快照路径为 `references/mattpocock-skills`，写 `UPSTREAM.lock` 固定 LF；按 pin 重同步 `core/`、`neat-freak/SKILL.md` 与 eval fixture 的占位 `.env`（`.gitignore` 放行该路径）。
 - README 收敛为唯一命令清单并删去对脚本行为的复述；根仓 README 修正 `references/` 目录名并指向本文件。
 
 ## 5.2.0 — 2026-12-23
