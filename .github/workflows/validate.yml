@@ -26,5 +26,7 @@ jobs:
         run: python scripts/validate_skills.py
       - name: Validate neat-freak evals
         run: python neat-freak/evals/validate.py
+      - name: Validate codify evals
+        run: python codify/evals/validate.py
       - name: Validate luohe routing evals
         run: python luohe/evals/validate.py

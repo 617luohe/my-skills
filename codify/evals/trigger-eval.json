@@ -1,0 +1,20 @@
+[
+  {"query": "codify 这个仓库的规则", "should_trigger": true},
+  {"query": "/codify 审计一下 CLAUDE.md", "should_trigger": true},
+  {"query": "规范化一下这些规则文件", "should_trigger": true},
+  {"query": "这些文档写得太多，哪些其实可以删掉？", "should_trigger": true},
+  {"query": "把团队约定变成 lint 规则和测试，然后删掉文档里重复的文字", "should_trigger": true},
+  {"query": "根目录指令太长了，帮我压缩到只留自动化检查抓不到的内容", "should_trigger": true},
+  {"query": "证明这些 skill 值得保留在上下文里", "should_trigger": true},
+  {"query": "AGENTS.md 里写的命名规则没人遵守，能不能自动检查", "should_trigger": true},
+  {"query": "业务规则只写在文档里，怎么证明它值得保留？", "should_trigger": true},
+  {"query": "整理一下文档和记忆，让它们和代码现状一致", "should_trigger": false},
+  {"query": "帮我给这个仓库写一个新的 SKILL.md", "should_trigger": false},
+  {"query": "解释一下这个项目的架构", "should_trigger": false},
+  {"query": "整理", "should_trigger": false},
+  {"query": "补一下 README 的安装说明", "should_trigger": false},
+  {"query": "整理本周的周报和 changelog", "should_trigger": false},
+  {"query": "审查一下这个分支相对 master 的改动", "should_trigger": false},
+  {"query": "给这个函数加单元测试", "should_trigger": false},
+  {"query": "CLAUDE.md 里的版本号写旧了，帮我更新", "should_trigger": false}
+]

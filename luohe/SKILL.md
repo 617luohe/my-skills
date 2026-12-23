@@ -36,6 +36,7 @@ description: >-
 | 复盘 / 教学 / 对话没接上 | `retro` / `teach` / `wait-what` |
 | 首次配置本套工程流 | `setup-matt-pocock-skills` |
 | 文档、规则、记忆与代码不一致 | `neat-freak` |
+| 规则/文档机制化、判断性文本保留验证 | `codify` |
 
 ## 边界
 

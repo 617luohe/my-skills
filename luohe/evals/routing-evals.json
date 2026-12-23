@@ -141,6 +141,16 @@
       "expectations": [
         "打开 retro，改进环境而不是只改代码"
       ]
+    },
+    {
+      "id": 15,
+      "name": "prose-rules-to-mechanism",
+      "category": "standalone",
+      "prompt": "CLAUDE.md 和 skills 越写越长，帮我看看哪些能变成 lint 和测试、哪些根本不值得占上下文。",
+      "expected_route": "codify",
+      "expectations": [
+        "打开 codify，先分类再机制化，保留前用盲法消融验证"
+      ]
     }
   ]
 }
