@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the layout, routing coverage, dead refs, and upstream pins."""
+"""Validate the entry skills, layout, routing coverage, dead refs, and upstream pins."""
 
 from __future__ import annotations
 
@@ -51,9 +51,20 @@ def validate() -> list[str]:
             seen.add(name)
         if not DESC_RE.search(fm):
             errors.append(f"frontmatter missing description: {rel}")
+    validate_entries(errors)
     validate_routes(errors)
     validate_lock(errors)
     return errors
+
+
+ENTRY_SKILLS = ("luohe", "neat-freak", "codify")
+
+
+def validate_entries(errors: list[str]) -> None:
+    entries = sorted(p.name for p in ROOT.iterdir() if p.is_dir() and (p / "SKILL.md").is_file())
+    expected = sorted(ENTRY_SKILLS)
+    if entries != expected:
+        errors.append(f"top-level skill entries changed: {entries} != {expected}")
 
 
 def validate_routes(errors: list[str]) -> None:

@@ -127,4 +127,3 @@ metadata:
 - [references/sync-matrix.md](references/sync-matrix.md)：哪类改动会波及哪些文档，记忆怎么分流。
 - [references/governance.md](references/governance.md)：怎么核对规则有没有被遵守，哪些可以直接修。
 - [references/verification.md](references/verification.md)：什么结论要什么证据，发布和清场的先后顺序。
-

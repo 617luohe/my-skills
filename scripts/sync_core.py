@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync my-skills/core from references/skills (mattpocock originals)."""
+"""Sync my-skills/core from references/mattpocock-skills (mattpocock originals)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
-REF = REPO / "references" / "skills"
+REF = REPO / "references" / "mattpocock-skills"
 CORE = ROOT / "core"
 LOCK = CORE / "UPSTREAM.lock"
 
@@ -98,7 +98,7 @@ def sync(dry_run: bool) -> None:
             if line.startswith("khazix-skills(neat-freak)="):
                 preserved.append(line)
     lines = [f"mattpocock/skills={matt}", *preserved, f"synced={date.today().isoformat()}"]
-    LOCK.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    LOCK.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {LOCK} ({matt[:12]})")
 
 
